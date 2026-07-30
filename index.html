@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buy vs Rent Calculator</title>
+<link rel="icon" href="data:,">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,21 +50,22 @@ h1{font-size:22px;font-weight:500;margin-bottom:6px}
 <div class="page">
 
 <h1>Buy vs Rent Calculator</h1>
-<p class="sub">Compare the true net cost of buying versus renting over your time horizon.</p>
+<p class="sub">Compare ending net worth when the lower-cost option invests the difference each month.</p>
 
 <div class="card">
   <div class="sec">Home &amp; financing</div>
   <div class="g2">
     <div>
-      <div class="row"><label>Home price <b id="v-price">$450,000</b></label><input type="range" id="s-price" min="100000" max="1500000" step="5000" value="450000"></div>
-      <div class="row"><label>Down payment <b id="v-down">20%</b></label><input type="range" id="s-down" min="3" max="40" step="1" value="20"></div>
-      <div class="row"><label>Mortgage rate <b id="v-rate">6.8%</b></label><input type="range" id="s-rate" min="3" max="12" step="0.1" value="6.8"></div>
+      <div class="row"><label>Home price <b id="v-price">$370,000</b></label><input type="range" id="s-price" min="100000" max="1500000" step="5000" value="370000"></div>
+      <div class="row"><label>Down payment <b id="v-down">5%</b></label><input type="range" id="s-down" min="3" max="40" step="1" value="5"></div>
+      <div class="row"><label>Mortgage rate <b id="v-rate">6.6%</b></label><input type="range" id="s-rate" min="3" max="12" step="0.1" value="6.6"></div>
       <div class="row"><label>Loan term <b id="v-term">30 yr</b></label><input type="range" id="s-term" min="10" max="30" step="5" value="30"></div>
     </div>
     <div>
       <div class="row"><label>Property tax rate <b id="v-ptax">1.8%</b></label><input type="range" id="s-ptax" min="0.5" max="3.5" step="0.1" value="1.8"></div>
       <div class="row"><label>HOA / month <b id="v-hoa">$0</b></label><input type="range" id="s-hoa" min="0" max="800" step="25" value="0"></div>
-      <div class="row"><label>Insurance rate <b id="v-ins">0.5%</b></label><input type="range" id="s-ins" min="0.1" max="1.5" step="0.05" value="0.5"></div>
+      <div class="row"><label>Insurance rate <b id="v-ins">0.95%</b></label><input type="range" id="s-ins" min="0.1" max="1.5" step="0.05" value="0.95"></div>
+      <div class="row"><label>PMI rate <b id="v-pmi">0.70%</b></label><input type="range" id="s-pmi" min="0" max="1.5" step="0.05" value="0.70"></div>
       <div class="row"><label>Maintenance rate <b id="v-maint">1.0%</b></label><input type="range" id="s-maint" min="0" max="3" step="0.25" value="1.0"></div>
     </div>
   </div>
@@ -77,7 +79,7 @@ h1{font-size:22px;font-weight:500;margin-bottom:6px}
       <div class="row"><label>Investment return / yr <b id="v-inv">7.0%</b></label><input type="range" id="s-inv" min="1" max="14" step="0.25" value="7.0"></div>
     </div>
     <div>
-      <div class="row"><label>Monthly rent <b id="v-rent">$2,200</b></label><input type="range" id="s-rent" min="500" max="8000" step="50" value="2200"></div>
+      <div class="row"><label>Comparable house rent <b id="v-rent">$2,300</b></label><input type="range" id="s-rent" min="500" max="8000" step="50" value="2300"></div>
       <div class="row"><label>Rent increase / yr <b id="v-ri">3.0%</b></label><input type="range" id="s-ri" min="0" max="8" step="0.25" value="3.0"></div>
     </div>
   </div>
@@ -91,7 +93,7 @@ h1{font-size:22px;font-weight:500;margin-bottom:6px}
       <div class="row"><label>Selling costs <b id="v-sc">6.0%</b></label><input type="range" id="s-sc" min="1" max="8" step="0.25" value="6.0"></div>
     </div>
     <div>
-      <div class="row"><label>Years in home <b id="v-yrs">7 years</b></label><input type="range" id="s-yrs" min="1" max="30" step="1" value="7"></div>
+      <div class="row"><label>Years in home <b id="v-yrs">15 years</b></label><input type="range" id="s-yrs" min="1" max="30" step="1" value="15"></div>
     </div>
   </div>
 </div>
@@ -102,15 +104,15 @@ h1{font-size:22px;font-weight:500;margin-bottom:6px}
 </div>
 
 <div class="metrics">
-  <div class="mc"><div class="mc-l">Net cost — buying</div><div class="mc-v blue" id="out-b">—</div></div>
-  <div class="mc"><div class="mc-l">Net cost — renting</div><div class="mc-v teal" id="out-r">—</div></div>
-  <div class="mc"><div class="mc-l">Breakeven year</div><div class="mc-v" id="out-be">—</div></div>
+  <div class="mc"><div class="mc-l">Net worth — buying</div><div class="mc-v blue" id="out-b">—</div></div>
+  <div class="mc"><div class="mc-l">Net worth — renting</div><div class="mc-v teal" id="out-r">—</div></div>
+  <div class="mc"><div class="mc-l">Net worth difference</div><div class="mc-v" id="out-diff">—</div></div>
 </div>
 
 <div class="card">
   <div class="leg">
-    <span><span class="dot" style="background:#378ADD"></span>Buying</span>
-    <span><span class="dot" style="background:#1D9E75"></span>Renting</span>
+    <span><span class="dot" style="background:#378ADD"></span>Buying net worth</span>
+    <span><span class="dot" style="background:#1D9E75"></span>Renting net worth</span>
   </div>
   <div style="position:relative;width:100%;height:260px">
     <canvas id="myChart"></canvas>
@@ -123,23 +125,22 @@ h1{font-size:22px;font-weight:500;margin-bottom:6px}
     <button class="tb" id="tb-r" onclick="switchTab('r')">Renting breakdown</button>
   </div>
   <div id="pane-b">
-    <div class="brow"><span class="bl">Mortgage payments (P+I)</span><span class="bvb" id="br-pi">—</span></div>
-    <div class="brow"><span class="bl">Property taxes</span><span class="bvb" id="br-tax">—</span></div>
-    <div class="brow"><span class="bl">Homeowner's insurance</span><span class="bvb" id="br-ins">—</span></div>
-    <div class="brow"><span class="bl">Maintenance</span><span class="bvb" id="br-mnt">—</span></div>
-    <div class="brow"><span class="bl">HOA fees</span><span class="bvb" id="br-hoa">—</span></div>
-    <div class="brow"><span class="bl">Closing costs (buy)</span><span class="bvb" id="br-cc">—</span></div>
+    <div class="brow"><span class="bl">Starting monthly housing cost</span><span class="bvb" id="br-monthly">—</span></div>
+    <div class="brow"><span class="bl">PMI paid before cancellation</span><span class="bvb" id="br-pmi">—</span></div>
+    <div class="brow"><span class="bl">Home value at horizon</span><span class="bvb" id="br-home">—</span></div>
+    <div class="brow"><span class="bl">Remaining mortgage</span><span class="bvb" id="br-bal">—</span></div>
     <div class="brow"><span class="bl">Selling costs</span><span class="bvb" id="br-sc">—</span></div>
-    <div class="brow"><span class="bl">Less: principal paid (equity)</span><span class="bvb" id="br-eq">—</span></div>
-    <div class="brow"><span class="bl">Less: home appreciation gain</span><span class="bvb" id="br-ap">—</span></div>
-    <div class="brow"><span class="bl">Net cost of buying</span><span class="bvb" id="br-tot">—</span></div>
+    <div class="brow"><span class="bl">Net home equity after sale</span><span class="bvb" id="br-eq">—</span></div>
+    <div class="brow"><span class="bl">Investments from cheaper months</span><span class="bvb" id="br-inv">—</span></div>
+    <div class="brow"><span class="bl">Net worth from buying</span><span class="bvb" id="br-tot">—</span></div>
   </div>
   <div id="pane-r" style="display:none">
-    <div class="brow"><span class="bl">Total rent paid</span><span class="bvr" id="rr-rent">—</span></div>
-    <div class="brow"><span class="bl">Renters insurance (~$200/yr)</span><span class="bvr" id="rr-ins">—</span></div>
-    <div class="brow"><span class="bl">Less: down payment invested (FV)</span><span class="bvr" id="rr-dp">—</span></div>
-    <div class="brow"><span class="bl">Less: monthly surplus invested (FV)</span><span class="bvr" id="rr-ms">—</span></div>
-    <div class="brow"><span class="bl">Net cost of renting</span><span class="bvr" id="rr-tot">—</span></div>
+    <div class="brow"><span class="bl">Starting rent + renters insurance</span><span class="bvr" id="rr-monthly">—</span></div>
+    <div class="brow"><span class="bl">Upfront cash invested instead</span><span class="bvr" id="rr-upfront">—</span></div>
+    <div class="brow"><span class="bl">Upfront investment value</span><span class="bvr" id="rr-upfront-fv">—</span></div>
+    <div class="brow"><span class="bl">Monthly differences contributed</span><span class="bvr" id="rr-contrib">—</span></div>
+    <div class="brow"><span class="bl">Monthly investments value</span><span class="bvr" id="rr-ms">—</span></div>
+    <div class="brow"><span class="bl">Net worth from renting</span><span class="bvr" id="rr-tot">—</span></div>
   </div>
 </div>
 
@@ -152,15 +153,78 @@ function pmt(r,n,pv){if(r===0)return pv/n;return pv*r*Math.pow(1+r,n)/(Math.pow(
 
 function fmtD(v){var abs=Math.abs(Math.round(v));var s=abs>=1e6?'$'+(abs/1e6).toFixed(2)+'M':'$'+abs.toLocaleString();return(v<0?'-':'')+s;}
 
-function getVals(){return{price:+document.getElementById('s-price').value,down:+document.getElementById('s-down').value/100,rate:+document.getElementById('s-rate').value/100,term:+document.getElementById('s-term').value,ptax:+document.getElementById('s-ptax').value/100,hoa:+document.getElementById('s-hoa').value,ins:+document.getElementById('s-ins').value/100,maint:+document.getElementById('s-maint').value/100,appr:+document.getElementById('s-appr').value/100,inv:+document.getElementById('s-inv').value/100,rent:+document.getElementById('s-rent').value,ri:+document.getElementById('s-ri').value/100,cc:+document.getElementById('s-cc').value/100,sc:+document.getElementById('s-sc').value/100,yrs:+document.getElementById('s-yrs').value};}
+function getVals(){return{price:+document.getElementById('s-price').value,down:+document.getElementById('s-down').value/100,rate:+document.getElementById('s-rate').value/100,term:+document.getElementById('s-term').value,ptax:+document.getElementById('s-ptax').value/100,hoa:+document.getElementById('s-hoa').value,ins:+document.getElementById('s-ins').value/100,pmi:+document.getElementById('s-pmi').value/100,maint:+document.getElementById('s-maint').value/100,appr:+document.getElementById('s-appr').value/100,inv:+document.getElementById('s-inv').value/100,rent:+document.getElementById('s-rent').value,ri:+document.getElementById('s-ri').value/100,cc:+document.getElementById('s-cc').value/100,sc:+document.getElementById('s-sc').value/100,yrs:+document.getElementById('s-yrs').value};}
 
-function computeYear(p,y){var dp=p.price*p.down;var loan=p.price-dp;var mr=p.rate/12;var termM=p.term*12;var mp=pmt(mr,termM,loan);var n=y*12;var totalPI=0,bal=loan;for(var m=0;m<Math.min(n,termM);m++){var ip=bal*mr;var prin=mp-ip;totalPI+=mp;bal=Math.max(0,bal-prin);}var equityPaid=loan-bal;var homeVal=p.price*Math.pow(1+p.appr,y);var apprGain=homeVal-p.price;var sellCost=homeVal*p.sc;var ccCost=p.price*p.cc;var taxTotal=p.price*p.ptax*y;var insTotal=p.price*p.ins*y;var maintTotal=p.price*p.maint*y;var hoaTotal=p.hoa*12*y;var netBuy=totalPI+taxTotal+insTotal+maintTotal+hoaTotal+ccCost+sellCost-equityPaid-apprGain;var totalRent=0;for(var yr=0;yr<y;yr++){totalRent+=p.rent*12*Math.pow(1+p.ri,yr);}var dpFV=dp*Math.pow(1+p.inv,y);var dpGain=dpFV-dp;var buyMonthly=mp+(p.price*p.ptax/12)+(p.price*p.ins/12)+(p.price*p.maint/12)+p.hoa;var surplusFV=0;for(var mo=0;mo<n;mo++){var rentNow=p.rent*Math.pow(1+p.ri,mo/12);var diff=buyMonthly-rentNow;if(diff>0){surplusFV+=diff*Math.pow(1+p.inv/12,n-mo);}}var rinsTotal=200*y;var netRent=totalRent+rinsTotal-dpGain-surplusFV;return{netBuy:netBuy,netRent:netRent,totalPI:totalPI,taxTotal:taxTotal,insTotal:insTotal,maintTotal:maintTotal,hoaTotal:hoaTotal,ccCost:ccCost,sellCost:sellCost,equityPaid:equityPaid,apprGain:apprGain,totalRent:totalRent,rinsTotal:rinsTotal,dp:dp,dpGain:dpGain,surplusFV:surplusFV};}
+function computeYear(p,y){
+  var dp=p.price*p.down,ccCost=p.price*p.cc,loan=p.price-dp,mr=p.rate/12,termM=p.term*12,mp=pmt(mr,termM,loan),n=y*12,imr=p.inv/12;
+  var bal=loan,renterUpfront=dp+ccCost,renterSavings=0,buyerSavings=0,renterContrib=0,buyerContrib=0,totalPMI=0,pmiMonths=0,startBuy=0,startRent=0;
+  for(var mo=0;mo<n;mo++){
+    renterUpfront*=1+imr;renterSavings*=1+imr;buyerSavings*=1+imr;
+    var homeNow=p.price*Math.pow(1+p.appr,mo/12),payment=0,pmiNow=0;
+    if(mo<termM&&bal>0){
+      var interest=bal*mr,principal=Math.min(bal,mp-interest);
+      payment=interest+principal;
+      if(bal>p.price*0.80){pmiNow=bal*p.pmi/12;totalPMI+=pmiNow;pmiMonths++;}
+      bal=Math.max(0,bal-principal);
+    }
+    var buyCost=payment+homeNow*(p.ptax+p.ins+p.maint)/12+p.hoa+pmiNow;
+    var rentCost=p.rent*Math.pow(1+p.ri,mo/12)+200/12;
+    if(mo===0){startBuy=buyCost;startRent=rentCost;}
+    if(buyCost>rentCost){var renterDiff=buyCost-rentCost;renterSavings+=renterDiff;renterContrib+=renterDiff;}
+    else{var buyerDiff=rentCost-buyCost;buyerSavings+=buyerDiff;buyerContrib+=buyerDiff;}
+  }
+  var homeVal=p.price*Math.pow(1+p.appr,y),sellCost=homeVal*p.sc,homeEquity=homeVal-sellCost-bal;
+  var buyNW=homeEquity+buyerSavings,rentNW=renterUpfront+renterSavings;
+  return{buyNW:buyNW,rentNW:rentNW,homeVal:homeVal,bal:bal,sellCost:sellCost,homeEquity:homeEquity,buyerSavings:buyerSavings,buyerContrib:buyerContrib,renterUpfront:renterUpfront,renterSavings:renterSavings,renterContrib:renterContrib,upfrontCash:dp+ccCost,totalPMI:totalPMI,pmiMonths:pmiMonths,startBuy:startBuy,startRent:startRent};
+}
 
-function calc(){var p=getVals();var y=p.yrs;var d=computeYear(p,y);document.getElementById('out-b').textContent=fmtD(d.netBuy);document.getElementById('out-r').textContent=fmtD(d.netRent);var buyWins=d.netBuy<d.netRent;var diff=Math.abs(d.netBuy-d.netRent);var vEl=document.getElementById('verdict');vEl.className='verdict '+(buyWins?'b':'r');document.getElementById('vt').className='vt '+(buyWins?'b':'r');document.getElementById('vt').textContent=(buyWins?'Buying is cheaper':'Renting is cheaper')+' over '+y+' year'+(y>1?'s':'');document.getElementById('vs').textContent='by '+fmtD(diff)+' in net out-of-pocket cost';var be=null;for(var i=1;i<=30;i++){var di=computeYear(p,i);if(di.netBuy<di.netRent){be=i;break;}}document.getElementById('out-be').textContent=be?be+' yr'+(be>1?'s':''):'>30 yrs';document.getElementById('br-pi').textContent=fmtD(d.totalPI);document.getElementById('br-tax').textContent=fmtD(d.taxTotal);document.getElementById('br-ins').textContent=fmtD(d.insTotal);document.getElementById('br-mnt').textContent=fmtD(d.maintTotal);document.getElementById('br-hoa').textContent=fmtD(d.hoaTotal);document.getElementById('br-cc').textContent=fmtD(d.ccCost);document.getElementById('br-sc').textContent=fmtD(d.sellCost);document.getElementById('br-eq').textContent='-'+fmtD(d.equityPaid);document.getElementById('br-ap').textContent='-'+fmtD(d.apprGain);document.getElementById('br-tot').textContent=fmtD(d.netBuy);document.getElementById('rr-rent').textContent=fmtD(d.totalRent);document.getElementById('rr-ins').textContent=fmtD(d.rinsTotal);document.getElementById('rr-dp').textContent='-'+fmtD(d.dpGain);document.getElementById('rr-ms').textContent='-'+fmtD(Math.max(0,d.surplusFV));document.getElementById('rr-tot').textContent=fmtD(d.netRent);var labels=[],buyData=[],rentData=[];for(var yr=1;yr<=30;yr++){labels.push('Yr '+yr);var dy=computeYear(p,yr);buyData.push(Math.round(dy.netBuy));rentData.push(Math.round(dy.netRent));}if(myChart){myChart.destroy();myChart=null;}myChart=new Chart(document.getElementById('myChart'),{type:'line',data:{labels:labels,datasets:[{label:'Buying',data:buyData,borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.07)',fill:true,tension:0.35,pointRadius:0,borderWidth:2},{label:'Renting',data:rentData,borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.07)',fill:true,tension:0.35,pointRadius:0,borderWidth:2,borderDash:[5,3]}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var v=ctx.parsed.y;return' '+ctx.dataset.label+': '+(v<0?'-$':'$')+Math.abs(v).toLocaleString();}}}},scales:{x:{grid:{color:'rgba(128,128,128,0.1)'},ticks:{font:{size:11},color:'#888',maxTicksLimit:10}},y:{grid:{color:'rgba(128,128,128,0.1)'},ticks:{font:{size:11},color:'#888',callback:function(v){return(v<0?'-$':'$')+(Math.abs(v)/1000).toFixed(0)+'k';}}}}}})}
+function calc(){
+  var p=getVals(),y=p.yrs,d=computeYear(p,y),buyWins=d.buyNW>d.rentNW,diff=Math.abs(d.buyNW-d.rentNW),be=null;
+  document.getElementById('out-b').textContent=fmtD(d.buyNW);
+  document.getElementById('out-r').textContent=fmtD(d.rentNW);
+  document.getElementById('out-diff').textContent=fmtD(diff);
+  for(var i=1;i<=30;i++){if(computeYear(p,i).buyNW>computeYear(p,i).rentNW){be=i;break;}}
+  var vEl=document.getElementById('verdict');vEl.className='verdict '+(buyWins?'b':'r');
+  document.getElementById('vt').className='vt '+(buyWins?'b':'r');
+  document.getElementById('vt').textContent=(buyWins?'Buying':'Renting')+' produces more net worth after '+y+' year'+(y>1?'s':'');
+  document.getElementById('vs').textContent='by '+fmtD(diff)+(be?' · buying first leads in year '+be:' · buying does not lead within 30 years');
+  document.getElementById('br-monthly').textContent=fmtD(d.startBuy);
+  document.getElementById('br-pmi').textContent=fmtD(d.totalPMI)+' ('+d.pmiMonths+' months)';
+  document.getElementById('br-home').textContent=fmtD(d.homeVal);
+  document.getElementById('br-bal').textContent=fmtD(d.bal);
+  document.getElementById('br-sc').textContent=fmtD(d.sellCost);
+  document.getElementById('br-eq').textContent=fmtD(d.homeEquity);
+  document.getElementById('br-inv').textContent=fmtD(d.buyerSavings);
+  document.getElementById('br-tot').textContent=fmtD(d.buyNW);
+  document.getElementById('rr-monthly').textContent=fmtD(d.startRent);
+  document.getElementById('rr-upfront').textContent=fmtD(d.upfrontCash);
+  document.getElementById('rr-upfront-fv').textContent=fmtD(d.renterUpfront);
+  document.getElementById('rr-contrib').textContent=fmtD(d.renterContrib);
+  document.getElementById('rr-ms').textContent=fmtD(d.renterSavings);
+  document.getElementById('rr-tot').textContent=fmtD(d.rentNW);
+  var labels=[],buyData=[],rentData=[];
+  for(var yr=1;yr<=30;yr++){labels.push('Yr '+yr);var dy=computeYear(p,yr);buyData.push(Math.round(dy.buyNW));rentData.push(Math.round(dy.rentNW));}
+  if(myChart){myChart.destroy();myChart=null;}
+  myChart=new Chart(document.getElementById('myChart'),{
+    type:'line',
+    data:{labels:labels,datasets:[
+      {label:'Buying net worth',data:buyData,borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.07)',fill:true,tension:0.35,pointRadius:0,borderWidth:2},
+      {label:'Renting net worth',data:rentData,borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.07)',fill:true,tension:0.35,pointRadius:0,borderWidth:2,borderDash:[5,3]}
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,animation:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var v=ctx.parsed.y;return' '+ctx.dataset.label+': '+(v<0?'-$':'$')+Math.abs(v).toLocaleString();}}}},
+      scales:{
+        x:{grid:{color:'rgba(128,128,128,0.1)'},ticks:{font:{size:11},color:'#888',maxTicksLimit:10}},
+        y:{grid:{color:'rgba(128,128,128,0.1)'},ticks:{font:{size:11},color:'#888',callback:function(v){return(v<0?'-$':'$')+(Math.abs(v)/1000).toFixed(0)+'k';}}}
+      }
+    }
+  });
+}
 
 function switchTab(t){document.getElementById('pane-b').style.display=t==='b'?'block':'none';document.getElementById('pane-r').style.display=t==='r'?'block':'none';document.getElementById('tb-b').className='tb'+(t==='b'?' on':'');document.getElementById('tb-r').className='tb'+(t==='r'?' on':'');}
 
-var cfg=[['s-price','v-price',function(v){return'$'+(+v).toLocaleString();}],['s-down','v-down',function(v){return v+'%';}],['s-rate','v-rate',function(v){return v+'%';}],['s-term','v-term',function(v){return v+' yr';}],['s-ptax','v-ptax',function(v){return v+'%';}],['s-hoa','v-hoa',function(v){return'$'+v;}],['s-ins','v-ins',function(v){return v+'%';}],['s-maint','v-maint',function(v){return v+'%';}],['s-appr','v-appr',function(v){return v+'%';}],['s-inv','v-inv',function(v){return v+'%';}],['s-rent','v-rent',function(v){return'$'+(+v).toLocaleString();}],['s-ri','v-ri',function(v){return v+'%';}],['s-cc','v-cc',function(v){return v+'%';}],['s-sc','v-sc',function(v){return v+'%';}],['s-yrs','v-yrs',function(v){return v+' year'+(+v>1?'s':'');}]];
+var cfg=[['s-price','v-price',function(v){return'$'+(+v).toLocaleString();}],['s-down','v-down',function(v){return v+'%';}],['s-rate','v-rate',function(v){return v+'%';}],['s-term','v-term',function(v){return v+' yr';}],['s-ptax','v-ptax',function(v){return v+'%';}],['s-hoa','v-hoa',function(v){return'$'+v;}],['s-ins','v-ins',function(v){return v+'%';}],['s-pmi','v-pmi',function(v){return(+v).toFixed(2)+'%';}],['s-maint','v-maint',function(v){return v+'%';}],['s-appr','v-appr',function(v){return v+'%';}],['s-inv','v-inv',function(v){return v+'%';}],['s-rent','v-rent',function(v){return'$'+(+v).toLocaleString();}],['s-ri','v-ri',function(v){return v+'%';}],['s-cc','v-cc',function(v){return v+'%';}],['s-sc','v-sc',function(v){return v+'%';}],['s-yrs','v-yrs',function(v){return v+' year'+(+v>1?'s':'');}]];
 cfg.forEach(function(c){document.getElementById(c[0]).addEventListener('input',function(){document.getElementById(c[1]).textContent=c[2](this.value);calc();});});
 calc();
 </script>
